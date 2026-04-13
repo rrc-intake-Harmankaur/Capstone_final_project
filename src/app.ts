@@ -1,4 +1,5 @@
 import express, { Express } from "express";
+import rateLimit from "express-rate-limit";
 import authRoutes from "./routes/authRoutes";
 import artistRoutes from "./routes/artistRoutes";
 import eventRoutes from "./routes/eventRoutes";
@@ -8,6 +9,13 @@ import setupSwagger from "./config/swagger";
 // Initialize Express application
 const app: Express = express();
 
+const limiter = rateLimit({
+    windowMs: 15 * 60 * 1000,
+    max: 100, 
+    message: "Too many requests from this IP, please try again later."
+});
+
+app.use(limiter);
 app.use(express.json());
 
 // Swagger documentation route
