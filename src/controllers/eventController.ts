@@ -72,6 +72,5 @@ export const registerForEvent = (req: Request, res: Response) => {
     if (!event) {
         return res.status(404).json({ message: "Event not found" });
     }
-    // Simple registration logic: just return success
     res.json({ message: "Registered for event" });
 };
