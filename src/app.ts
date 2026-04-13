@@ -3,11 +3,15 @@ import authRoutes from "./routes/authRoutes";
 import artistRoutes from "./routes/artistRoutes";
 import eventRoutes from "./routes/eventRoutes";
 import registrationRoutes from "./routes/registrationRoutes";
+import setupSwagger from "./config/swagger";
 
 // Initialize Express application
 const app: Express = express();
 
 app.use(express.json());
+
+// Swagger documentation route
+setupSwagger(app);
 
 app.get("/", (req, res) => {
     res.send("Music Event & Concert Management API");
