@@ -15,7 +15,35 @@ const router = Router();
  * /api/v1/events:
  *   get:
  *     summary: Get all events
+ *     description: Retrieve events with filtering, sorting, and pagination
  *     tags: [Events]
+ *     parameters:
+ *       - in: query
+ *         name: name
+ *         schema:
+ *           type: string
+ *         description: Filter events by name
+ *       - in: query
+ *         name: location
+ *         schema:
+ *           type: string
+ *         description: Filter events by location
+ *       - in: query
+ *         name: sort
+ *         schema:
+ *           type: string
+ *           example: date
+ *         description: Sort events by date
+ *       - in: query
+ *         name: page
+ *         schema:
+ *           type: number
+ *         description: Page number
+ *       - in: query
+ *         name: limit
+ *         schema:
+ *           type: number
+ *         description: Number of results per page
  *     responses:
  *       '200':
  *         description: A list of events
