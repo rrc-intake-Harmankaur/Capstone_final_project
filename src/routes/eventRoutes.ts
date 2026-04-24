@@ -93,6 +93,8 @@ router.get("/:id", getEventById);
  *   post:
  *     summary: Create a new event
  *     tags: [Events]
+ *     security:
+ *       - bearerAuth: []
  *     requestBody:
  *       required: true
  *       content:
@@ -120,6 +122,8 @@ router.post("/", authenticate, authorizeAdmin, createEvent);
  *   put:
  *     summary: Update an existing event
  *     tags: [Events]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - name: id
  *         in: path
@@ -153,6 +157,8 @@ router.put("/:id", authenticate, authorizeAdmin, updateEvent);
  *   delete:
  *     summary: Delete an event
  *     tags: [Events]
+ *     security:
+ *       - bearerAuth: []
  *     parameters:
  *       - name: id
  *         in: path
