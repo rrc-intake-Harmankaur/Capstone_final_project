@@ -14,7 +14,27 @@ let  events: Event[] = [
 ];
 
 export const getAllEvents = (req: Request, res: Response) => {
-    res.json(events);
+    let filteredEvents = [...events];
+
+    if (req.query.name) {
+        filteredEvents = filteredEvents.filter(event =>
+            event.name.toLowerCase().includes((req.query.name as string).toLowerCase())
+        );
+    }
+
+    if (req.query.location) {
+        filteredEvents = filteredEvents.filter(event =>
+            event.location.toLowerCase().includes((req.query.location as string).toLowerCase())
+        );
+    }
+
+    if (req.query.sort === "date") {
+        filteredEvents.sort(
+            (a, b) => new Date(a.date).getTime() - new Date(b.date).getTime()
+        );
+    }
+
+    res.json(filteredEvents);
 };
 
 export const getEventById = (req: Request, res: Response) => {
