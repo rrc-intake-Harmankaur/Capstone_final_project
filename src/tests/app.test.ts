@@ -85,3 +85,102 @@ describe("Music Event & Concert Management API", () => {
   });
 
 });
+
+test("POST /api/v1/events creates event", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).post("/api/v1/events").send({
+    name: "New Event",
+    date: "2026-07-01",
+    location: "Winnipeg",
+    capacity: 100,
+    artistId: "1",
+  });
+
+  expect(response.status).toBe(201);
+  expect(response.body.name).toBe("New Event");
+});
+
+test("POST /api/v1/events fails with missing fields", async () => {
+  const app = await loadApp();
+
+  const response = await request(app)
+    .post("/api/v1/events")
+    .send({ name: "Incomplete" });
+
+  expect(response.status).toBe(400);
+});
+
+test("PUT /api/v1/events/1 updates event", async () => {
+  const app = await loadApp();
+
+  const response = await request(app)
+    .put("/api/v1/events/1")
+    .send({ name: "Updated Event" });
+
+  expect(response.status).toBe(200);
+  expect(response.body.name).toBe("Updated Event");
+});
+
+test("DELETE /api/v1/events/1 deletes event", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).delete("/api/v1/events/1");
+
+  expect(response.status).toBe(204);
+});
+
+test("GET /api/v1/artists returns list", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).get("/api/v1/artists");
+
+  expect(response.status).toBe(200);
+  expect(Array.isArray(response.body)).toBe(true);
+});
+
+test("POST /api/v1/artists creates artist", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).post("/api/v1/artists").send({
+    name: "Artist X",
+    bio: "Singer",
+    genre: "Pop",
+  });
+
+  expect(response.status).toBe(201);
+  expect(response.body.name).toBe("Artist X");
+});
+
+test("DELETE /api/v1/artists/1 deletes artist", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).delete("/api/v1/artists/1");
+
+  expect(response.status).toBe(204);
+});
+
+test("GET /api/v1/registrations returns list", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).get("/api/v1/registrations");
+
+  expect(response.status).toBe(200);
+  expect(Array.isArray(response.body)).toBe(true);
+});
+
+test("DELETE /api/v1/registrations/1 deletes registration", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).delete("/api/v1/registrations/1");
+
+  expect(response.status).toBe(204);
+});
+
+test("GET /api-docs works", async () => {
+  const app = await loadApp();
+
+  const response = await request(app).get("/api-docs");
+
+  expect([200, 301, 302]).toContain(response.status);
+});

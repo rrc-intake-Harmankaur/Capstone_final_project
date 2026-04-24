@@ -1,7 +1,7 @@
 import { Request, Response } from "express";
 import { Event } from "../models/eventModel";
 
-let events: Event[] = [
+let  events: Event[] = [
     {
         id: "1",
         name: "Concert A",
