@@ -8,6 +8,8 @@ import {
     updateEvent,
 } from "../controllers/eventController";
 
+import { authenticate, authorizeAdmin } from "../middleware/authMiddleware";
+
 const router = Router();
 
 /**
@@ -110,7 +112,7 @@ router.get("/:id", getEventById);
  *       '400':
  *         description: Invalid event data
  */
-router.post("/", createEvent);
+router.post("/", authenticate, authorizeAdmin, createEvent);
 
 /**
  * @openapi
@@ -143,7 +145,7 @@ router.post("/", createEvent);
  *       '404':
  *         description: Event not found
  */
-router.put("/:id", updateEvent);
+router.put("/:id", authenticate, authorizeAdmin, updateEvent);
 
 /**
  * @openapi
@@ -163,7 +165,7 @@ router.put("/:id", updateEvent);
  *       '404':
  *         description: Event not found
  */
-router.delete("/:id", deleteEvent);
+router.delete("/:id", authenticate, authorizeAdmin, deleteEvent);
 
 /**
  * @openapi
