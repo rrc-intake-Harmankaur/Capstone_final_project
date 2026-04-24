@@ -8,7 +8,8 @@ import {
     updateEvent,
 } from "../controllers/eventController";
 
-import { authenticate, authorizeAdmin } from "../middleware/authMiddleware";
+import { authenticate } from "../middleware/authMiddleware";
+import { authorizeAdmin } from "../middleware/role.middleware";
 
 const router = Router();
 

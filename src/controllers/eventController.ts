@@ -1,5 +1,6 @@
 import { Request, Response } from "express";
 import { Event } from "../models/eventModel";
+import { eventSchema } from "../validations/eventValidation";
 
 let  events: Event[] = [
     {
@@ -47,9 +48,12 @@ export const getEventById = (req: Request, res: Response) => {
 
 export const createEvent = (req: Request, res: Response) => {
     const { name, date, location, capacity, artistId, description } = req.body;
-    if (!name || !date || !location || !capacity || !artistId) {
-        return res.status(400).json({ message: "Missing required fields" });
-    }
+    const { error } = eventSchema.validate(req.body);
+
+if (error) {
+    return res.status(400).json({ message: error.details[0].message });
+}
+
     const newEvent: Event = {
         id: (events.length + 1).toString(),
         name,

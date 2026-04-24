@@ -89,7 +89,7 @@ describe("Music Event & Concert Management API", () => {
 test("POST /api/v1/events creates event", async () => {
   const app = await loadApp();
   
-  const response = await request(app).post("/api/v1/events").set("Authorization", "test-token").set("role", "admin").send({
+  const response = await request(app).post("/api/v1/events").set("Authorization", "Bearer test-token").set("role", "admin").send({
     name: "New Event",
     date: "2026-07-01",
     location: "Winnipeg",
@@ -106,7 +106,7 @@ test("POST /api/v1/events fails with missing fields", async () => {
 
   const response = await request(app)
     .post("/api/v1/events")
-    .set("Authorization", "test-token")
+    .set("Authorization", "Bearer test-token")
     .set("role", "admin")
     .send({ name: "Incomplete" });
 
@@ -118,7 +118,7 @@ test("PUT /api/v1/events/1 updates event", async () => {
 
   const response = await request(app)
     .put("/api/v1/events/1")
-    .set("Authorization", "test-token")
+    .set("Authorization", "Bearer test-token")
     .set("role", "admin")
     .send({ name: "Updated Event" });
 
@@ -129,7 +129,7 @@ test("PUT /api/v1/events/1 updates event", async () => {
 test("DELETE /api/v1/events/1 deletes event", async () => {
   const app = await loadApp();
 
-  const response = await request(app).delete("/api/v1/events/1").set("Authorization", "test-token").set("role", "admin");
+  const response = await request(app).delete("/api/v1/events/1").set("Authorization", "Bearer test-token").set("role", "admin");
 
   expect(response.status).toBe(204);
 });
